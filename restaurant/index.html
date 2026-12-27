@@ -2,35 +2,100 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Restaurant Dar Yasmine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Le Jasmin</title>
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
 </head>
 <body>
-<header>
-  <h1>Dar Yasmine</h1>
-  <button type="button" id="burger" aria-expanded="false">☰ Menu</button>
-  <nav id="menu"><a href="#accueil">Accueil</a><a href="#carte">Carte</a><a href="#apropos">À propos</a><a href="#reservation">Réservation</a></nav>
-</header>
-<main>
-  <section id="accueil"><h2>Bienvenue</h2><p>La cuisine tunisienne faite maison.</p></section>
-  <section id="carte"><h2>Notre carte</h2><div class="plats">
-    <article><img src="images/brik.svg" alt="Illustration : Brik" width="200" height="140"><h3>Brik</h3><p>4 DT</p></article>
-    <article><img src="images/couscous.svg" alt="Illustration : Couscous" width="200" height="140"><h3>Couscous</h3><p>18 DT</p></article>
-    <article><img src="images/baklawa.svg" alt="Illustration : Baklawa" width="200" height="140"><h3>Baklawa</h3><p>7 DT</p></article>
-  </div></section>
-  <section id="apropos"><h2>À propos</h2><p>Un restaurant imaginaire et familial.</p></section>
-  <section id="reservation"><h2>Réservation</h2>
-    <form id="form" novalidate>
-      <label for="nom">Nom</label><input id="nom">
-      <label for="date">Date</label><input id="date" type="date">
-      <label for="nombre">Nombre de personnes (1 à 20)</label><input id="nombre" type="number" min="1" max="20">
-      <p><button type="submit">Vérifier</button></p>
-      <p id="retour" role="status"></p>
-    </form>
-  </section>
-</main>
-<footer><p>Ouvert de 12 h à 23 h. Tunis. Tél. : à compléter</p></footer>
+  <header id="accueil">
+    <div class="barre-haut">
+      <h1>Restaurant Le Jasmin</h1>
+      <button type="button" id="btn-menu">Menu</button>
+    </div>
+    <nav id="menu-nav">
+      <a href="../index.html">Accueil TP</a>
+      <a href="#accueil">Accueil</a>
+      <a href="#carte">Carte</a>
+      <a href="#apropos">A propos</a>
+      <a href="#reservation">Reservation</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="carte">
+      <h2>Carte des plats</h2>
+      <div class="grille-plats">
+        <article class="plat">
+          <img src="images/couscous.svg" alt="Couscous traditionnel">
+          <h3>Couscous maison</h3>
+          <p>Semoule, legumes et viande au choix.</p>
+          <p class="prix">24 TND</p>
+        </article>
+        <article class="plat">
+          <img src="images/salade.svg" alt="Salade mechouia">
+          <h3>Salade mechouia</h3>
+          <p>Poivrons grilles, thon et huile d'olive.</p>
+          <p class="prix">11 TND</p>
+        </article>
+        <article class="plat">
+          <img src="images/dessert.svg" alt="Patisserie orientale">
+          <h3>Assiette de desserts</h3>
+          <p>Amandes, miel et fleur d'oranger.</p>
+          <p class="prix">9 TND</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <h2>A propos</h2>
+      <p>Cuisine familiale preparee chaque jour avec des produits locaux.</p>
+    </section>
+
+    <section id="reservation">
+      <h2>Reservation</h2>
+      <form id="form-resa">
+        <fieldset>
+          <legend>Reserver une table</legend>
+          <p>
+            <label for="resa-nom">Nom :</label>
+            <input type="text" id="resa-nom" name="resa-nom">
+          </p>
+          <p>
+            <label for="resa-date">Date :</label>
+            <input type="date" id="resa-date" name="resa-date">
+          </p>
+          <p>
+            <label for="resa-nb">Personnes :</label>
+            <input type="number" id="resa-nb" name="resa-nb" min="1" max="15">
+          </p>
+          <p>
+            <button type="submit">Valider</button>
+            <button type="reset">Vider</button>
+          </p>
+          <p id="msg-resa"></p>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <h2>Horaires et coordonnees</h2>
+    <table class="tab-horaires">
+      <tr>
+        <th>Jours</th>
+        <th>Horaires</th>
+      </tr>
+      <tr>
+        <td>Mardi - Dimanche</td>
+        <td>12h00 - 22h30</td>
+      </tr>
+      <tr>
+        <td>Lundi</td>
+        <td>Ferme</td>
+      </tr>
+    </table>
+    <p>Tunis - Tel : 71 123 456</p>
+  </footer>
+  <script src="js/script.js"></script>
 </body>
 </html>

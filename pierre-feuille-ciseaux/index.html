@@ -2,22 +2,41 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pierre-Feuille-Ciseaux</title>
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
 </head>
 <body>
-<main>
-  <h1>Pierre-Feuille-Ciseaux</h1>
-  <div class="choix">
-    <button type="button" data-choix="pierre">✊ Pierre</button>
-    <button type="button" data-choix="feuille">✋ Feuille</button>
-    <button type="button" data-choix="ciseaux">✌️ Ciseaux</button>
-  </div>
-  <p id="resultat" role="status">Faites votre choix.</p>
-  <p>Vous : <strong id="joueur">0</strong>, ordinateur : <strong id="ordi">0</strong></p>
-  <button type="button" id="reset">Réinitialiser</button>
-</main>
+  <header>
+    <p><a href="../index.html">Retour accueil</a></p>
+    <h1>Pierre - Feuille - Ciseaux</h1>
+    <p>Premier a 5 points.</p>
+  </header>
+
+  <main>
+    <table class="scores">
+      <tr>
+        <th>Joueur</th>
+        <th>Ordinateur</th>
+      </tr>
+      <tr>
+        <td id="score-joueur">0</td>
+        <td id="score-ordi">0</td>
+      </tr>
+    </table>
+
+    <p class="choix">
+      <button type="button" id="btn-pierre">Pierre</button>
+      <button type="button" id="btn-feuille">Feuille</button>
+      <button type="button" id="btn-ciseaux">Ciseaux</button>
+    </p>
+
+    <p id="resultat-manche">Faites votre choix.</p>
+    <p><button type="button" id="btn-reset">Reinitialiser</button></p>
+
+    <h2>Historique</h2>
+    <ul id="historique"></ul>
+  </main>
+  <script src="js/script.js"></script>
 </body>
 </html>

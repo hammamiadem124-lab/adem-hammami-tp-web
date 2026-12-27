@@ -2,21 +2,46 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Convertisseur</title>
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
 </head>
 <body>
-<main>
-  <h1>Convertisseur</h1>
-  <label for="categorie">Catégorie</label>
-  <select id="categorie"><option value="longueur">Longueur</option><option value="masse">Masse</option><option value="temperature">Température</option></select>
-  <label for="valeur">Valeur</label><input id="valeur" inputmode="decimal">
-  <label for="de">De</label><select id="de"></select>
-  <label for="vers">Vers</label><select id="vers"></select>
-  <p><button type="button" id="inverser">Inverser</button></p>
-  <p id="resultat" role="status"></p>
-</main>
+  <header>
+    <p><a href="../index.html">Retour accueil</a></p>
+    <h1>Convertisseur d'unites et devises</h1>
+  </header>
+
+  <main>
+    <form id="form-conv">
+      <fieldset>
+        <legend>Parametres de conversion</legend>
+        <p>
+          <label for="categorie">Categorie :</label>
+          <select id="categorie">
+            <option value="longueur">Longueur</option>
+            <option value="masse">Masse</option>
+            <option value="temperature">Temperature</option>
+            <option value="devises">Devises</option>
+          </select>
+        </p>
+        <p>
+          <label for="valeur">Valeur :</label>
+          <input type="text" id="valeur" value="1">
+        </p>
+        <p>
+          <label for="unite-depart">De :</label>
+          <select id="unite-depart"></select>
+          <button type="button" id="btn-inverser">Inverser</button>
+          <label for="unite-arrivee">Vers :</label>
+          <select id="unite-arrivee"></select>
+        </p>
+      </fieldset>
+    </form>
+
+    <p id="erreur-conv"></p>
+    <p id="resultat-conv"></p>
+  </main>
+  <script src="js/script.js"></script>
 </body>
 </html>

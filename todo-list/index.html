@@ -2,17 +2,33 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>To-Do List</title>
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
 </head>
 <body>
-<main>
-  <h1>Mes tâches</h1>
-  <form id="form"><label for="tache">Nouvelle tâche</label><input id="tache"> <button type="submit">Ajouter</button></form>
-  <ul id="liste"></ul>
-  <p id="compteur"></p>
-</main>
+  <header>
+    <p><a href="../index.html">Retour accueil</a></p>
+    <h1>Ma To-Do List</h1>
+  </header>
+
+  <main>
+    <form id="form-tache">
+      <label for="champ-tache">Nouvelle tache :</label>
+      <input type="text" id="champ-tache" name="champ-tache">
+      <button type="submit">Ajouter</button>
+    </form>
+    <p id="erreur-tache"></p>
+
+    <div class="filtres">
+      <button type="button" id="filtre-toutes">Toutes</button>
+      <button type="button" id="filtre-actives">Actives</button>
+      <button type="button" id="filtre-faites">Terminees</button>
+      <span id="compteur">0 tache restante</span>
+    </div>
+
+    <ul id="liste-taches"></ul>
+  </main>
+  <script src="js/script.js"></script>
 </body>
 </html>

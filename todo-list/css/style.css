@@ -1,21 +1,209 @@
-* { box-sizing: border-box; }
-body { margin: 0; font-family: Verdana, sans-serif; line-height: 1.6; background: #f4f7fb; color: #172033; }
-header, main, footer { max-width: 60rem; margin: auto; padding: 1rem; }
-input, select, textarea, button { font: inherit; padding: 0.5rem; max-width: 100%; }
-button { cursor: pointer; background: #1d4ed8; color: #fff; border: 0; border-radius: 0.3rem; }
-label { display: block; margin-top: 0.8rem; }
-img { max-width: 100%; }
+/* Styles - Application To-Do List */
+:root {
+  --fond: #f1f5f9;
+  --carte: #ffffff;
+  --texte: #1e293b;
+  --texte-secondaire: #64748b;
+  --primaire: #1e3a5f;
+  --accent: #0284c7;
+  --danger: #dc2626;
+  --succes: #16a34a;
+  --bordure: #e2e8f0;
+  --ombre: 0 10px 25px rgba(15, 23, 42, 0.08);
+  --rayon: 12px;
+}
 
-li { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
-li span { flex: 1; overflow-wrap: anywhere; }
-.faite { text-decoration: line-through; }
-@media (max-width: 30rem) { #tache { width: 100%; } }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
-/* En-tête et titres */
-header { border-bottom: 4px solid #1d4ed8; }
-h1 { color: #1d4ed8; text-align: center; }
-h2 { border-left: 6px solid #1d4ed8; padding-left: 0.6rem; }
-/* Sections et champs */
-section { margin: 0.5rem 0; padding: 1rem; border: 1px solid #cbd5e1; border-radius: 0.5rem; }
-button:hover { background: #1e3a8a; }
-input:focus, textarea:focus, select:focus { border: 2px solid #1d4ed8; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background-color: var(--fond);
+  color: var(--texte);
+  line-height: 1.5;
+  margin: 0;
+  padding: 24px 16px;
+}
+
+header, main {
+  max-width: 680px;
+  margin: 0 auto 18px auto;
+  background-color: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 24px;
+}
+
+header p {
+  margin: 0 0 8px 0;
+}
+
+header a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+header a:hover {
+  text-decoration: underline;
+}
+
+header h1 {
+  margin: 0;
+  color: var(--primaire);
+  font-size: 1.75rem;
+}
+
+#form-tache {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+#form-tache label {
+  width: 100%;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+#champ-tache {
+  flex: 1 1 240px;
+  padding: 10px 14px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background-color: #f8fafc;
+}
+
+#champ-tache:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  background-color: #ffffff;
+}
+
+button {
+  background-color: var(--primaire);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+#erreur-tache {
+  color: var(--danger);
+  font-weight: 600;
+  min-height: 20px;
+  margin: 8px 0 12px 0;
+  font-size: 0.92rem;
+}
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.filtres button {
+  background-color: #e2e8f0;
+  color: var(--texte);
+  padding: 7px 14px;
+  font-size: 0.88rem;
+}
+
+.filtres button:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+#compteur {
+  margin-left: auto;
+  color: var(--texte-secondaire);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+#liste-taches {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#liste-taches li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  background-color: #f8fafc;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+#liste-taches li:hover {
+  background-color: #f1f5f9;
+}
+
+.texte-tache {
+  flex: 1;
+  word-break: break-word;
+}
+
+.texte-tache.terminee {
+  text-decoration: line-through;
+  color: var(--texte-secondaire);
+}
+
+.actions-tache {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.actions-tache button {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  border-radius: 6px;
+}
+
+.actions-tache button:nth-child(1) {
+  background-color: var(--succes);
+}
+
+.actions-tache button:nth-child(2) {
+  background-color: var(--accent);
+}
+
+.actions-tache button:nth-child(3) {
+  background-color: var(--danger);
+}
+
+@media (max-width: 560px) {
+  #liste-taches li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #compteur {
+    margin-left: 0;
+    width: 100%;
+  }
+}

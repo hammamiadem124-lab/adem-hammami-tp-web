@@ -1,49 +1,94 @@
-// Valeur de chaque unité par rapport à la première de sa catégorie
-const unites = {
+var taux = {
   longueur: { m: 1, km: 1000, cm: 0.01 },
-  masse: { kg: 1, g: 0.001, tonne: 1000 },
-  temperature: { '°C': null, '°F': null, K: null }
+  masse: { kg: 1, g: 0.001, t: 1000 },
+  devises: { TND: 1, EUR: 3.35, USD: 3.10 }
 };
-const [categorie, valeur, de, vers] = ['categorie', 'valeur', 'de', 'vers'].map((id) => document.getElementById(id));
+
+var unitesTemp = ["C", "F", "K"];
+
+var categorieEl = document.getElementById("categorie");
+var valeurEl = document.getElementById("valeur");
+var departEl = document.getElementById("unite-depart");
+var arriveeEl = document.getElementById("unite-arrivee");
+var btnInverser = document.getElementById("btn-inverser");
+var erreurEl = document.getElementById("erreur-conv");
+var resultatEl = document.getElementById("resultat-conv");
 
 function remplirUnites() {
-  const noms = Object.keys(unites[categorie.value]);
-  [de, vers].forEach((select) => {
-    select.replaceChildren(...noms.map((nom) => new Option(nom)));
-  });
-  vers.selectedIndex = 1;
-  convertir();
+  var cat = categorieEl.value;
+  var liste = (cat === "temperature") ? unitesTemp : Object.keys(taux[cat]);
+
+  departEl.innerHTML = "";
+  arriveeEl.innerHTML = "";
+
+  for (var i = 0; i < liste.length; i++) {
+    var opt1 = document.createElement("option");
+    opt1.value = liste[i];
+    opt1.textContent = liste[i];
+    departEl.appendChild(opt1);
+
+    var opt2 = document.createElement("option");
+    opt2.value = liste[i];
+    opt2.textContent = liste[i];
+    arriveeEl.appendChild(opt2);
+  }
+
+  if (liste.length > 1) {
+    arriveeEl.selectedIndex = 1;
+  }
 }
 
-// La température passe d'abord par les degrés Celsius
-function convertirTemperature(x) {
-  let celsius = x;
-  if (de.value === '°F') celsius = (x - 32) * 5 / 9;
-  if (de.value === 'K') celsius = x - 273.15;
-  if (vers.value === '°F') return celsius * 9 / 5 + 32;
-  if (vers.value === 'K') return celsius + 273.15;
-  return celsius;
+function convertirTemp(val, de, vers) {
+  var celsius;
+  if (de === "C") celsius = val;
+  else if (de === "F") celsius = (val - 32) * 5 / 9;
+  else celsius = val - 273.15;
+
+  if (vers === "C") return celsius;
+  if (vers === "F") return celsius * 9 / 5 + 32;
+  return celsius + 273.15;
 }
 
-function convertir() {
-  const texte = valeur.value.trim().replace(',', '.');
-  const x = Number(texte);
-  const sortie = document.querySelector('#resultat');
-  if (texte === '' || !Number.isFinite(x)) {
-    sortie.textContent = 'Entrez un nombre.';
+function calculer() {
+  var texte = valeurEl.value.trim().replace(",", ".");
+  var val = parseFloat(texte);
+
+  if (texte === "" || isNaN(val) || !isFinite(val)) {
+    erreurEl.textContent = "Entrez un nombre valide.";
+    resultatEl.textContent = "";
     return;
   }
-  const table = unites[categorie.value];
-  const y = categorie.value === 'temperature'
-    ? convertirTemperature(x)
-    : x * table[de.value] / table[vers.value];
-  sortie.textContent = y.toLocaleString('fr-FR', { maximumFractionDigits: 6 }) + ' ' + vers.value;
+
+  erreurEl.textContent = "";
+  var cat = categorieEl.value;
+  var de = departEl.value;
+  var vers = arriveeEl.value;
+  var res;
+
+  if (cat === "temperature") {
+    res = convertirTemp(val, de, vers);
+  } else {
+    res = (val * taux[cat][de]) / taux[cat][vers];
+  }
+
+  var arrondi = Math.round(res * 1000) / 1000;
+  resultatEl.textContent = val + " " + de + " = " + arrondi + " " + vers;
 }
 
-categorie.addEventListener('change', remplirUnites);
-[valeur, de, vers].forEach((element) => element.addEventListener('input', convertir));
-document.querySelector('#inverser').addEventListener('click', () => {
-  [de.value, vers.value] = [vers.value, de.value];
-  convertir();
+categorieEl.addEventListener("change", function () {
+  remplirUnites();
+  calculer();
 });
+valeurEl.addEventListener("input", calculer);
+departEl.addEventListener("change", calculer);
+arriveeEl.addEventListener("change", calculer);
+
+btnInverser.addEventListener("click", function () {
+  var temp = departEl.value;
+  departEl.value = arriveeEl.value;
+  arriveeEl.value = temp;
+  calculer();
+});
+
 remplirUnites();
+calculer();

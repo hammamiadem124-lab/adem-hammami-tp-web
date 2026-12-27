@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">
+  <defs>
+    <linearGradient id="bgS" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#65a30d"/>
+      <stop offset="100%" stop-color="#365314"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#bgS)"/>
+  <circle cx="200" cy="128" r="82" fill="#f7fee7" opacity="0.95"/>
+  <circle cx="200" cy="128" r="68" fill="#ecfccb" stroke="#4d7c0f" stroke-width="3"/>
+  <circle cx="200" cy="128" r="52" fill="#84cc16"/>
+  <circle cx="184" cy="116" r="12" fill="#dc2626"/>
+  <circle cx="218" cy="120" r="10" fill="#facc15"/>
+  <circle cx="200" cy="142" r="14" fill="#d6d3d1"/>
+  <circle cx="200" cy="142" r="7" fill="#fbbf24"/>
+  <circle cx="176" cy="138" r="6" fill="#1c1917"/>
+  <circle cx="226" cy="140" r="6" fill="#1c1917"/>
+  <text x="200" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff" letter-spacing="1">SALADE MECHOUIA</text>
+</svg>

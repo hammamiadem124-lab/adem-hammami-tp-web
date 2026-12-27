@@ -2,47 +2,123 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mon CV</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV - Adem Hammami</title>
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
 </head>
 <body>
-<header>
-  <img class="photo" src="images/photo.jpg" alt="Photo de profil" width="220" height="220">
-  <h1>Prénom Nom</h1>
-  <p>Étudiant(e) à l’ESEN, passionné(e) par le web.</p>
-  <nav><a href="#formation">Formation</a> <a href="#experiences">Expériences</a> <a href="#competences">Compétences</a> <a href="#projets">Projets</a> <a href="#contact">Contact</a></nav>
-  <button type="button" id="theme">Mode sombre / clair</button>
-</header>
-<main>
-  <section id="formation">
-    <h2>Formation</h2>
-    <p>Licence à l’ESEN Manouba (à compléter)</p>
-  </section>
-  <section id="experiences">
-    <h2>Expériences</h2>
-    <p>Stage ou expérience à compléter</p>
-  </section>
-  <section id="competences">
-    <h2>Compétences</h2>
-    <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-  </section>
-  <section id="projets">
-    <h2>Projets</h2>
-    <p><a href="../todo-list/">Ma To-Do List</a></p>
-  </section>
-  <section id="contact">
-    <h2>Contact</h2>
-    <form id="form" novalidate>
-      <label for="nom">Nom</label><input id="nom">
-      <label for="email">E-mail</label><input id="email" type="email">
-      <label for="message">Message</label><textarea id="message" rows="4"></textarea>
-      <p><button type="submit">Vérifier</button></p>
-      <p id="retour" role="status"></p>
-    </form>
-  </section>
-  <button type="button" id="haut">Retour en haut</button>
-</main>
+  <header id="haut">
+    <div class="profil-header">
+      <img src="images/photo.jpg" alt="Photo de Adem Hammami" class="photo-profil">
+      <div class="profil-infos">
+        <h1>Adem Hammami</h1>
+        <p>Etudiant en Business Information Systems (BIS) - ESEN La Manouba</p>
+      </div>
+    </div>
+    <nav>
+      <a href="../index.html">Accueil TP</a> |
+      <a href="#profil">Profil</a> |
+      <a href="#formation">Formation</a> |
+      <a href="#stages">Experiences</a> |
+      <a href="#competences">Competences</a> |
+      <a href="#projets">Projets</a> |
+      <a href="#contact">Contact</a>
+    </nav>
+    <p>
+      <button type="button" id="btn-theme">Changer theme</button>
+    </p>
+  </header>
+
+  <main>
+    <section id="profil">
+      <h2>Presentation</h2>
+      <p>Etudiant en 2eme annee BIS a l'ESEN La Manouba, interesse par le developpement web et les systemes d'information.</p>
+    </section>
+
+    <section id="formation">
+      <h2>Formation</h2>
+      <ul>
+        <li>Licence Business Information Systems (BIS) - ESEN La Manouba</li>
+        <li>Modules : Programmation Web, COOSI, Java, Bases de donnees</li>
+      </ul>
+    </section>
+
+    <section id="stages">
+      <h2>Experiences et stages</h2>
+      <article>
+        <h3>Projet COOSI - Gestion de parc informatique</h3>
+        <p>Modelisation UML et maquette web d'inventaire.</p>
+      </article>
+      <article>
+        <h3>HRLeaveApp</h3>
+        <p>Prototype de gestion des conges en ASP.NET Core.</p>
+      </article>
+    </section>
+
+    <section id="competences">
+      <h2>Competences</h2>
+      <table id="tab-competences">
+        <thead>
+          <tr>
+            <th>Domaine</th>
+            <th>Niveau</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>HTML5 / CSS3</td>
+            <td>Bon</td>
+          </tr>
+          <tr>
+            <td>JavaScript</td>
+            <td>Intermediaire</td>
+          </tr>
+          <tr>
+            <td>SQL / Bases de donnees</td>
+            <td>Bon</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="projets">
+      <h2>Projets</h2>
+      <ul>
+        <li>kine-app (rendez-vous)</li>
+        <li>Nourish (projet marketing)</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <form id="form-contact">
+        <fieldset>
+          <legend>Envoyer un message</legend>
+          <p>
+            <label for="nom">Nom :</label>
+            <input type="text" id="nom" name="nom">
+          </p>
+          <p>
+            <label for="email">Email :</label>
+            <input type="email" id="email" name="email">
+          </p>
+          <p>
+            <label for="message">Message :</label>
+            <textarea id="message" name="message" rows="4" cols="40"></textarea>
+          </p>
+          <p>
+            <button type="submit">Envoyer</button>
+            <button type="reset">Effacer</button>
+          </p>
+          <p id="msg-contact"></p>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="#haut">Retour en haut</a></p>
+  </footer>
+  <script src="js/script.js"></script>
 </body>
 </html>
