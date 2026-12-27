@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant Dar Yasmine</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Dar Yasmine</h1>
+  <button type="button" id="burger" aria-expanded="false">☰ Menu</button>
+  <nav id="menu"><a href="#accueil">Accueil</a><a href="#carte">Carte</a><a href="#apropos">À propos</a><a href="#reservation">Réservation</a></nav>
+</header>
+<main>
+  <section id="accueil"><h2>Bienvenue</h2><p>La cuisine tunisienne faite maison.</p></section>
+  <section id="carte"><h2>Notre carte</h2><div class="plats">
+    <article><img src="images/brik.svg" alt="Illustration : Brik" width="200" height="140"><h3>Brik</h3><p>4 DT</p></article>
+    <article><img src="images/couscous.svg" alt="Illustration : Couscous" width="200" height="140"><h3>Couscous</h3><p>18 DT</p></article>
+    <article><img src="images/baklawa.svg" alt="Illustration : Baklawa" width="200" height="140"><h3>Baklawa</h3><p>7 DT</p></article>
+  </div></section>
+  <section id="apropos"><h2>À propos</h2><p>Un restaurant imaginaire et familial.</p></section>
+  <section id="reservation"><h2>Réservation</h2>
+    <form id="form" novalidate>
+      <label for="nom">Nom</label><input id="nom">
+      <label for="date">Date</label><input id="date" type="date">
+      <label for="nombre">Nombre de personnes (1 à 20)</label><input id="nombre" type="number" min="1" max="20">
+      <p><button type="submit">Vérifier</button></p>
+      <p id="retour" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer><p>Ouvert de 12 h à 23 h. Tunis. Tél. : à compléter</p></footer>
+</body>
+</html>

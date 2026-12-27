@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon CV</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+<header>
+  <img class="photo" src="images/photo.jpg" alt="Photo de profil" width="220" height="220">
+  <h1>Prénom Nom</h1>
+  <p>Étudiant(e) à l’ESEN, passionné(e) par le web.</p>
+  <nav><a href="#formation">Formation</a> <a href="#experiences">Expériences</a> <a href="#competences">Compétences</a> <a href="#projets">Projets</a> <a href="#contact">Contact</a></nav>
+  <button type="button" id="theme">Mode sombre / clair</button>
+</header>
+<main>
+  <section id="formation">
+    <h2>Formation</h2>
+    <p>Licence à l’ESEN Manouba (à compléter)</p>
+  </section>
+  <section id="experiences">
+    <h2>Expériences</h2>
+    <p>Stage ou expérience à compléter</p>
+  </section>
+  <section id="competences">
+    <h2>Compétences</h2>
+    <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+  </section>
+  <section id="projets">
+    <h2>Projets</h2>
+    <p><a href="../todo-list/">Ma To-Do List</a></p>
+  </section>
+  <section id="contact">
+    <h2>Contact</h2>
+    <form id="form" novalidate>
+      <label for="nom">Nom</label><input id="nom">
+      <label for="email">E-mail</label><input id="email" type="email">
+      <label for="message">Message</label><textarea id="message" rows="4"></textarea>
+      <p><button type="submit">Vérifier</button></p>
+      <p id="retour" role="status"></p>
+    </form>
+  </section>
+  <button type="button" id="haut">Retour en haut</button>
+</main>
+</body>
+</html>
